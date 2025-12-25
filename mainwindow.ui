@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Cash Flow Minimizer</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet">
+    <string notr="true">
+     QWidget#centralwidget {
+         background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1,
+                     stop:0 #0f1720, stop:1 #121212);
+         color: #e6eef3;
+     }
+     QTableWidget {
+         background: rgba(255,255,255,0.03);
+         gridline-color: rgba(255,255,255,0.06);
+         alternate-background-color: rgba(255,255,255,0.02);
+         selection-background-color: rgba(45, 142, 255, 0.3);
+         font-size: 11pt;
+         border: 1px solid rgba(255,255,255,0.1);
+         border-radius: 5px;
+     }
+     QTableWidget QHeaderView::section {
+         background-color: rgba(45, 142, 255, 0.2);
+         padding: 8px;
+         border: 1px solid rgba(255,255,255,0.1);
+         font-weight: bold;
+     }
+     QPushButton {
+         background-color: #2d8eff;
+         color: white;
+         border-radius: 6px;
+         padding: 8px 12px;
+         font-weight: bold;
+         border: none;
+         font-size: 11pt;
+     }
+     QPushButton:hover { background-color: #1a6fe0; }
+     QPushButton:pressed { background-color: #0d5ac1; }
+     QLineEdit, QComboBox {
+         background: rgba(255,255,255,0.05);
+         border: 2px solid rgba(255,255,255,0.1);
+         padding: 8px;
+         border-radius: 6px;
+         font-size: 11pt;
+         color: white;
+     }
+     QLineEdit:focus, QComboBox:focus {
+         border: 2px solid #2d8eff;
+     }
+     QLabel {
+         font-size: 11pt;
+         color: #e6eef3;
+     }
+     QGroupBox {
+         border: 2px solid rgba(45, 142, 255, 0.3);
+         border-radius: 8px;
+         margin-top: 12px;
+         padding-top: 10px;
+         font-weight: bold;
+         color: #e6eef3;
+     }
+     QGroupBox::title {
+         subcontrol-origin: margin;
+         left: 10px;
+         padding: 0 10px 0 10px;
+         color: #2d8eff;
+     }
+    </string>
+   </property>
+   <layout class="QVBoxLayout" name="mainLayout">
+    <item>
+     <widget class="QLabel" name="titleLabel">
+      <property name="styleSheet">
+       <string notr="true">font-size: 32px; color: #00ff88; font-weight: bold; padding: 10px 0;</string>
+      </property>
+      <property name="text">
+       <string>💸 Cash Flow Minimizer</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="contentLayout">
+      <item>
+       <layout class="QVBoxLayout" name="leftPanel">
+        <item>
+         <widget class="QGroupBox" name="groupBoxParticipants">
+          <property name="title">
+           <string>👥 Participants</string>
+          </property>
+          <layout class="QVBoxLayout" name="participantsLayout">
+           <item>
+            <widget class="QLineEdit" name="participantLineEdit">
+             <property name="placeholderText">
+              <string>Enter participant name</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="addParticipantButton">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>35</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>➕ Add Participant</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="participantSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeType">
+           <enum>QSizePolicy::Expanding</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>0</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupBoxDebts">
+          <property name="title">
+           <string>💳 Add Debt</string>
+          </property>
+          <layout class="QVBoxLayout" name="debtLayout">
+           <item>
+            <widget class="QLabel" name="labelFrom">
+             <property name="text">
+              <string>Debtor (Owes Money):</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="fromComboBox"/>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelTo">
+             <property name="text">
+              <string>Creditor (Receives Money):</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="toComboBox"/>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelAmount">
+             <property name="text">
+              <string>Amount ($):</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="amountLineEdit">
+             <property name="placeholderText">
+              <string>Enter amount (e.g., 100.50)</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="addDebtButton">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>35</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>➕ Add Debt</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="clearButton">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>🗑️ Clear All</string>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color: #ff4444; color: white;</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+            <widget class="QPushButton" name="clearDebtsButton">
+                <property name="minimumSize">
+                    <size>
+                        <width>0</width>
+                        <height>40</height>
+                    </size>
+                </property>
+                <property name="text">
+                    <string>🧹 Clear Debts Only</string>
+                </property>
+                <property name="styleSheet">
+                    <string notr="true">background-color: #ffaa44; color: white;</string>
+                </property>
+                <property name="toolTip">
+                    <string>Clear all debts but keep participants</string>
+                </property>
+            </widget>
+        </item>
+        <item>
+         <spacer name="leftSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeType">
+           <enum>QSizePolicy::Expanding</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>0</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QVBoxLayout" name="rightPanel">
+        <item>
+         <widget class="QGroupBox" name="tableGroupBox">
+          <property name="title">
+           <string>📋 Transactions</string>
+          </property>
+          <layout class="QVBoxLayout" name="tableContainerLayout">
+           <item>
+            <widget class="QTableWidget" name="transactionsTable">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+               <horstretch>0</horstretch>
+               <verstretch>1</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="rowCount">
+              <number>0</number>
+             </property>
+             <property name="columnCount">
+              <number>3</number>
+             </property>
+             <property name="showGrid">
+              <bool>true</bool>
+             </property>
+             <property name="gridStyle">
+              <enum>Qt::PenStyle::DotLine</enum>
+             </property>
+             <property name="alternatingRowColors">
+              <bool>true</bool>
+             </property>
+             <property name="selectionBehavior">
+              <enum>QAbstractItemView::SelectRows</enum>
+             </property>
+             <property name="selectionMode">
+              <enum>QAbstractItemView::SingleSelection</enum>
+             </property>
+             <column/>
+             <column/>
+             <column/>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="middleSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeType">
+           <enum>QSizePolicy::Expanding</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>0</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="optimizeButton">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>45</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>⚡ Optimize Transactions</string>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color: #00cc66; color: white; font-size: 12pt;</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="bottomSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
